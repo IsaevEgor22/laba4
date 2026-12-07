@@ -137,7 +137,6 @@ def task_4() -> None:
     engine = create_engine("sqlite:///lab.db")
     n = 500_000
     rng = np.random.default_rng(42)
-    # 3 столбца -> chunksize=300 даёт 900 параметров (безопасно для лимита SQLite 999)
     pd.DataFrame({
         "id": np.arange(1, n + 1),
         "department": rng.choice(["IT", "HR", "Finance", "Sales", "Marketing", "Support"], size=n),
@@ -280,7 +279,6 @@ def task_7() -> None:
         "is_paid": rng.choice([True, False], size=n),
         "created_at": pd.date_range("2024-01-01", periods=n, freq="s").astype(str),
     })
-    # 6 столбцов -> chunksize=150 даёт 900 параметров (безопасно для лимита SQLite 999)
     df_ord.to_sql("orders_indexed", con=engine, if_exists="append", index=False, method="multi", chunksize=150)
 
     q = "SELECT * FROM orders_indexed WHERE customer_id = 12345"
